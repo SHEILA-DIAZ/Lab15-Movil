@@ -115,10 +115,7 @@ struct GoogleAccessView: View {
             )
             _ = try await Auth.auth().signIn(with: credential)
         } catch {
-            let failure = error as NSError
-            if failure.domain != kGIDSignInErrorDomain || failure.code != GIDSignInError.canceled.rawValue {
-                errorMessage = error.localizedDescription
-            }
+            errorMessage = error.localizedDescription
         }
     }
 
