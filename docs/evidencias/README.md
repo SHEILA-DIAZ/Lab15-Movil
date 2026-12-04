@@ -24,6 +24,6 @@ Se ejercitaron las reglas y las operaciones contra el emulador usando el SDK de 
 | Proyecto | Compilación | Evidencia |
 | --- | --- | --- |
 | DocenteHub | Xcode 26.6, `BUILD SUCCEEDED` | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47395673488/job/145260446455) · [Pantalla inicial](docentehub/pantalla-inicial-sin-configuracion.png) |
-| Guía | Xcode 26.6, compilación completada | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47396064566/job/145261782836) |
+| Guía | Xcode 26.6, BUILD SUCCEEDED | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47396064566/job/145261782836) · [Pantalla inicial](guia-laboratorio/pantalla-inicial-sin-configuracion.png) |
 
-La captura de DocenteHub se tomó al abrir la aplicación en un iPhone 17 Pro sin configuración de Firebase.
+Las capturas se tomaron al abrir las dos aplicaciones en un iPhone 17 Pro sin configuración de Firebase.
