@@ -2,7 +2,7 @@ import Foundation
 
 struct AIService {
     private struct Configuration: Decodable {
-        let baseURL: URL
+        let baseURL: String
         let apiKey: String
         let model: String
     }
@@ -44,18 +44,19 @@ struct AIService {
         guard let file = Bundle.main.url(forResource: "OpenWebUI", withExtension: "plist"),
               let data = try? Data(contentsOf: file),
               let config = try? PropertyListDecoder().decode(Configuration.self, from: data),
-              let host = config.baseURL.host?.lowercased(),
+              let baseURL = URL(string: config.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)),
+              let host = baseURL.host?.lowercased(),
               !host.isEmpty, host != "localhost", !host.hasSuffix(".localhost"),
               !host.hasPrefix("127."), host != "::1", host != "[::1]",
-              config.baseURL.scheme == "https" || config.baseURL.scheme == "http",
-              config.baseURL.user == nil, config.baseURL.password == nil,
-              config.baseURL.query == nil, config.baseURL.fragment == nil,
+              baseURL.scheme == "https" || baseURL.scheme == "http",
+              baseURL.user == nil, baseURL.password == nil,
+              baseURL.query == nil, baseURL.fragment == nil,
               !config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !config.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw Failure.configuration
         }
 
-        let endpoint = config.baseURL.appendingPathComponent("api")
+        let endpoint = baseURL.appendingPathComponent("api")
             .appendingPathComponent("chat").appendingPathComponent("completions")
         var request = URLRequest(url: endpoint, timeoutInterval: 60)
         request.httpMethod = "POST"
