@@ -1,0 +1,6 @@
+**/GoogleService-Info.plist
+**/OpenWebUI.plist
+**/Google.local.xcconfig
+**/xcuserdata/
+**/DerivedData/
+.DS_Store
