@@ -6,10 +6,18 @@ struct TeacherDirectoryView: View {
 
     @State private var teachers: [Teacher] = []
     @State private var draft = Teacher()
-    @State private var loading = true
+    @State private var searchDepartment = ""
+    @State private var filter = TeacherFilter.all
+    @State private var loading = false
     @State private var saving = false
     @State private var error: String?
     private let service = TeacherService()
+
+    private func apply(_ nextFilter: TeacherFilter) {
+        filter = nextFilter
+        teachers = []
+        Task { await load() }
+    }
 
     var body: some View {
         List {
@@ -29,7 +37,17 @@ struct TeacherDirectoryView: View {
                 }
                 .disabled(saving || loading || !draft.normalized.isValid)
             }
-            Section("Directorio") {
+            Section("Consultas de Firestore") {
+                TextField("Departamento exacto", text: $searchDepartment)
+                Button("Por departamento", systemImage: "line.3.horizontal.decrease") {
+                    apply(.department(searchDepartment.trimmingCharacters(in: .whitespacesAndNewlines)))
+                }
+                .disabled(searchDepartment.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Button("Cinco docentes recientes", systemImage: "clock") { apply(.recent) }
+                Button("Todos los docentes", systemImage: "person.2") { apply(.all) }
+            }
+            .disabled(loading || saving)
+            Section(filter.title) {
                 if loading {
                     ProgressView("Consultando Firestore…")
                 } else if teachers.isEmpty && error == nil {
@@ -63,11 +81,12 @@ struct TeacherDirectoryView: View {
 
     @MainActor
     private func load() async {
+        guard !loading else { return }
         loading = true
         error = nil
         defer { loading = false }
         do {
-            teachers = try await service.list()
+            teachers = try await service.list(filter)
         } catch {
             self.error = error.localizedDescription
         }
@@ -82,6 +101,7 @@ struct TeacherDirectoryView: View {
         do {
             try await service.create(teacher)
             draft = Teacher()
+            filter = .all
             await load()
         } catch {
             self.error = error.localizedDescription
