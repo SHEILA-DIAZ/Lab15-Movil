@@ -25,6 +25,13 @@ struct TeacherDirectoryView: View {
                 Label(email, systemImage: "person.crop.circle.fill")
                 Button("Cerrar sesión", role: .destructive, action: signOut)
             }
+            Section("Horarios") {
+                NavigationLink {
+                    ScheduleView()
+                } label: {
+                    Label("Consultar a Gemma", systemImage: "calendar.badge.clock")
+                }
+            }
             Section("Registrar docente") {
                 TextField("Nombre completo", text: $draft.fullName)
                 TextField("Correo", text: $draft.email)
