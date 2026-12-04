@@ -1,0 +1,7 @@
+Repetición de pruebas de Firestore Emulator v1.19.8 del 4 de diciembre de 2026.
+Extracto de la salida observada. Las reglas de ambos proyectos se cargaron desde el script de pruebas.
+
+OK DocenteHub: 6 escrituras, 3 coincidencias de Sistemas, 5 recientes, acceso anónimo y campos inválidos rechazados.
+OK Guía: dos mensajes concurrentes, contador permanece al editar, acceso sin sesión y reinicio rechazados. Envío rechazado conserva el contador.
+OK Guía: 7 consultas, dos cargas mantienen 8 posts y el top 5 devuelve 32, 20, 15, 11 y 10 likes.
++  Script exited successfully (code 0)

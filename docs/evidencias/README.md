@@ -27,3 +27,5 @@ Se ejercitaron las reglas y las operaciones contra el emulador usando el SDK de 
 | Guía | Xcode 26.6, BUILD SUCCEEDED | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47396064566/job/145261782836) · [Pantalla inicial](guia-laboratorio/pantalla-inicial-sin-configuracion.png) |
 
 Las capturas se tomaron al abrir las dos aplicaciones en un iPhone 17 Pro sin configuración de Firebase.
+
+La repetición de las pruebas terminó con código 0. [Salida de Firestore Emulator](firestore-emulator-2026-12-04.txt) · [Matriz por funcionalidad](informe-detallado.md) · [Nueva ejecución de iOS](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47401344042).
