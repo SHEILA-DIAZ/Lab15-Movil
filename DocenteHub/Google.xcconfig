@@ -1,0 +1,2 @@
+GOOGLE_REVERSED_CLIENT_ID = configure.google.client.id
+#include? "Google.local.xcconfig"
