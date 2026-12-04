@@ -64,12 +64,28 @@ final class DatabaseService: ObservableObject {
         guard let user = Auth.auth().currentUser, let email = user.email else {
             throw MessageError.sessionRequired
         }
-        try await collection.document().setData([
-            "text": text,
-            "userEmail": email,
-            "uid": user.uid,
-            "timestamp": FieldValue.serverTimestamp()
-        ])
+        let message = collection.document()
+        let profile = UserProfileService.document(uid: user.uid)
+        _ = try await Firestore.firestore().runTransaction { transaction, errorPointer in
+            do {
+                let current = try transaction.getDocument(profile)
+                var changes: [String: Any] = ["messageCount": FieldValue.increment(Int64(1))]
+                if !current.exists {
+                    changes["email"] = email
+                    changes["displayName"] = user.displayName.flatMap { $0.isEmpty ? nil : $0 } ?? "Usuario"
+                }
+                transaction.setData(changes, forDocument: profile, merge: true)
+                transaction.setData([
+                    "text": text,
+                    "userEmail": email,
+                    "uid": user.uid,
+                    "timestamp": FieldValue.serverTimestamp()
+                ], forDocument: message)
+            } catch {
+                errorPointer?.pointee = error as NSError
+            }
+            return nil
+        }
     }
 
     private enum MessageError: LocalizedError {

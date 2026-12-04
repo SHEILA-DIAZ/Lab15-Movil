@@ -45,7 +45,7 @@ struct AuthView: View {
                         .font(.system(size: 42, weight: .semibold))
                         .foregroundStyle(.white)
                         .accessibilityHidden(true)
-                    Text("Lab 14: Firebase")
+                    Text("Lab 15: Firebase")
                         .font(.largeTitle.bold())
                         .accessibilityAddTraits(.isHeader)
                     Text("Sign in to join the conversation.")

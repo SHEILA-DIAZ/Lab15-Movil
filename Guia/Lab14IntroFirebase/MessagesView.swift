@@ -6,6 +6,7 @@ struct MessagesView: View {
     @StateObject private var databaseService = DatabaseService()
     @State private var newMessage = ""
     @State private var isSending = false
+    @State private var showProfile = false
 
     private var messageText: String {
         newMessage.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -21,6 +22,12 @@ struct MessagesView: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 4)
+                Button {
+                    showProfile = true
+                } label: {
+                    Image(systemName: "person.crop.circle")
+                }
+                .accessibilityLabel("Mi perfil")
                 Button("Sign Out", action: signOut)
                     .buttonStyle(SignOutButtonStyle())
             }
@@ -78,6 +85,16 @@ struct MessagesView: View {
             .background(.background)
         }
         .background(ChatTheme.canvas.ignoresSafeArea())
+        .sheet(isPresented: $showProfile) {
+            NavigationStack {
+                UserProfileView(userID: userID)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Cerrar") { showProfile = false }
+                        }
+                    }
+            }
+        }
         .onAppear(perform: databaseService.startListening)
         .onDisappear(perform: databaseService.stopListening)
         .alert("Messages", isPresented: Binding(
