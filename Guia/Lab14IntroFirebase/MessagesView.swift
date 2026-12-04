@@ -6,7 +6,13 @@ struct MessagesView: View {
     @StateObject private var databaseService = DatabaseService()
     @State private var newMessage = ""
     @State private var isSending = false
-    @State private var showProfile = false
+    @State private var destination: Destination?
+
+    private enum Destination: String, Identifiable {
+        case profile, notifications
+
+        var id: String { rawValue }
+    }
 
     private var messageText: String {
         newMessage.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -22,12 +28,13 @@ struct MessagesView: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 4)
-                Button {
-                    showProfile = true
+                Menu {
+                    Button("Mi perfil", systemImage: "person.crop.circle") { destination = .profile }
+                    Button("Notificaciones", systemImage: "bell") { destination = .notifications }
                 } label: {
-                    Image(systemName: "person.crop.circle")
+                    Image(systemName: "ellipsis.circle")
                 }
-                .accessibilityLabel("Mi perfil")
+                .accessibilityLabel("Opciones del laboratorio")
                 Button("Sign Out", action: signOut)
                     .buttonStyle(SignOutButtonStyle())
             }
@@ -85,12 +92,17 @@ struct MessagesView: View {
             .background(.background)
         }
         .background(ChatTheme.canvas.ignoresSafeArea())
-        .sheet(isPresented: $showProfile) {
+        .sheet(item: $destination) { selected in
             NavigationStack {
-                UserProfileView(userID: userID)
+                Group {
+                    switch selected {
+                    case .profile: UserProfileView(userID: userID)
+                    case .notifications: NotificationView()
+                    }
+                }
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("Cerrar") { showProfile = false }
+                            Button("Cerrar") { destination = nil }
                         }
                     }
             }

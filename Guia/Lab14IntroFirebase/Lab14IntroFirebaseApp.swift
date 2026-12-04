@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct Lab14IntroFirebaseApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     init() {
         guard FirebaseApp.app() == nil,
               let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
