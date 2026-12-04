@@ -54,6 +54,6 @@ Para probar ambos filtros desde la app, registra los siguientes datos ficticios 
 
 ## Verificación y evidencias
 
-La [carpeta de evidencias](docs/evidencias) contiene el estado de cada prueba y su ubicación. La revisión local en Windows validó la sintaxis Swift y la estructura de los proyectos y plists. La compilación y el arranque en iOS se comprueban mediante [GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/workflows/ios.yml). Para validar los flujos conectados hacen falta los archivos locales de Firebase, una cuenta de prueba y, para Gemma, la configuración del servidor del docente.
+La [carpeta de evidencias](docs/evidencias) contiene el estado de cada prueba y su ubicación. La revisión local en Windows validó la sintaxis Swift y la estructura de los proyectos y plists. La compilación y el arranque en iOS se comprueban mediante [GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/workflows/ios.yml). El emulador de Firestore confirmó las consultas de ambos bloques, la carga repetible de datos y el contador de mensajes. Para validar los flujos conectados hacen falta los archivos locales de Firebase, una cuenta de prueba y, para Gemma, la configuración del servidor del docente.
 
 [Práctica evaluada del docente](https://github.com/jgomezz/apple_lab15_pract_Firebase_Advanced) · [Repositorio base Lab14](https://github.com/SHEILA-DIAZ/Lab14-movil) · [Guía de entrega](https://docs.google.com/document/d/1mdoXd1YMSIVPJqGKvDRUTRDp_UAPtV4k/edit)

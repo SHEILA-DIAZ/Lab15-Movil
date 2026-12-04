@@ -8,3 +8,22 @@
 Estado de la revisión local. Swift 6.4 aceptó la sintaxis de ambos proyectos. `plutil` aceptó ambos archivos `project.pbxproj`, ambos archivos Info.plist y el archivo de entitlements. El análisis de tipos local de AIService en Windows se interrumpió por falta de encabezados del toolchain de C. Los resultados de compilación y de arranque se publican en [GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/workflows/ios.yml).
 
 Una captura de arranque sin credenciales documenta el inicio del binario. Las pruebas de Google, Firestore, notificaciones locales en la app y OpenWebUI requieren configuración y ejecución funcional.
+## Firestore Emulator
+
+Pruebas ejecutadas con Firestore Emulator v1.19.8 y las reglas de cada proyecto, en una base local descartable y con cuentas ficticias. El proceso finalizó con código 0.
+
+| Bloque | Resultado observado |
+| --- | --- |
+| DocenteHub | Se registraron seis docentes. El filtro Sistemas devolvió tres y el orden descendente devolvió los cinco más recientes. Se rechazaron el acceso anónimo y una escritura con campos inválidos. |
+| Perfil y mensajería | Dos envíos concurrentes elevaron el contador de 0 a 2. Editar nombre y apellido conservó el recuento. Un mensaje rechazado y un intento de reiniciar el contador no alteraron el perfil. |
+| Consultas de la guía | Pasaron las siete consultas. Dos cargas consecutivas conservaron ocho publicaciones. El top cinco devolvió 32, 20, 15, 11 y 10 likes. |
+
+Se ejercitaron las reglas y las operaciones contra el emulador usando el SDK de Firebase para JavaScript. Quedan pendientes la ejecución de los mismos recorridos desde SwiftUI y la comprobación con una base Cloud Firestore configurada para las apps.
+## Compilación iOS
+
+| Proyecto | Compilación | Evidencia |
+| --- | --- | --- |
+| DocenteHub | Xcode 26.6, `BUILD SUCCEEDED` | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47395673488/job/145260446455) · [Pantalla inicial](docentehub/pantalla-inicial-sin-configuracion.png) |
+| Guía | Xcode 26.6, compilación completada | [Trabajo de GitHub Actions](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47396064566/job/145261782836) |
+
+La captura de DocenteHub se tomó al abrir la aplicación en un iPhone 17 Pro sin configuración de Firebase.
