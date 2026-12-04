@@ -33,7 +33,7 @@ struct GoogleAccessView: View {
     var body: some View {
         NavigationStack {
             if let user {
-                DocenteHomeView(email: user.email ?? "", signOut: signOut)
+                TeacherDirectoryView(email: user.email ?? "", signOut: signOut)
                     .id(user.uid)
             } else {
                 VStack(spacing: 20) {
@@ -129,20 +129,5 @@ struct GoogleAccessView: View {
         } catch {
             errorMessage = error.localizedDescription
         }
-    }
-}
-
-struct DocenteHomeView: View {
-    let email: String
-    let signOut: () -> Void
-
-    var body: some View {
-        List {
-            Section("Sesión de Google") {
-                Label(email, systemImage: "person.crop.circle.fill")
-                Button("Cerrar sesión", role: .destructive, action: signOut)
-            }
-        }
-        .navigationTitle("DocenteHub")
     }
 }
