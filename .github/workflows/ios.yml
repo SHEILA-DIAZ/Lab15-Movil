@@ -1,0 +1,72 @@
+name: Verificación iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'DocenteHub/**'
+      - 'Guia/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: DocenteHub
+            scheme: DocenteHub
+            bundle: pe.edu.tecsup.dma.DocenteHubPC
+          - directory: Guia
+            scheme: Lab14IntroFirebase
+            bundle: pe.edu.tecsup.dma.Lab14IntroFirebase
+    defaults:
+      run:
+        shell: bash
+    env:
+      PROJECT: ${{ matrix.directory }}/${{ matrix.scheme }}.xcodeproj
+      SCHEME: ${{ matrix.scheme }}
+      BUNDLE_ID: ${{ matrix.bundle }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compilar para el simulador
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          xcodebuild -version | tee evidence/xcode.txt
+          xcodebuild -project "$PROJECT" -list | tee evidence/schemes.txt
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build build 2>&1 | tee evidence/build.txt
+      - name: Abrir la aplicación en iPhone 17 Pro sin credenciales
+        run: |
+          set -euo pipefail
+          device="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices, reverse=True):
+              for device in devices[runtime]:
+                  if device["name"] == "iPhone 17 Pro":
+                      print(device["udid"])
+                      sys.exit()
+          sys.exit("iPhone 17 Pro no disponible")
+          ')"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time '9:41' --batteryState charged --batteryLevel 100
+          xcrun simctl install "$device" "build/Build/Products/Debug-iphonesimulator/$SCHEME.app"
+          xcrun simctl launch "$device" "$BUNDLE_ID" | tee evidence/launch.txt
+          sleep 5
+          xcrun simctl io "$device" screenshot evidence/pantalla-inicial-sin-configuracion.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iOS-${{ matrix.scheme }}
+          path: evidence/
