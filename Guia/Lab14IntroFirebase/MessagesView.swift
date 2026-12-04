@@ -9,7 +9,7 @@ struct MessagesView: View {
     @State private var destination: Destination?
 
     private enum Destination: String, Identifiable {
-        case profile, notifications
+        case profile, notifications, queries
 
         var id: String { rawValue }
     }
@@ -31,6 +31,7 @@ struct MessagesView: View {
                 Menu {
                     Button("Mi perfil", systemImage: "person.crop.circle") { destination = .profile }
                     Button("Notificaciones", systemImage: "bell") { destination = .notifications }
+                    Button("Consultas", systemImage: "magnifyingglass") { destination = .queries }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
@@ -98,6 +99,7 @@ struct MessagesView: View {
                     switch selected {
                     case .profile: UserProfileView(userID: userID)
                     case .notifications: NotificationView()
+                    case .queries: QueryTestView()
                     }
                 }
                     .toolbar {

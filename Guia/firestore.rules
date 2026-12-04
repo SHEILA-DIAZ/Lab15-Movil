@@ -25,6 +25,18 @@ service cloud.firestore {
         && data.messageCount is int && data.messageCount >= 0;
     }
 
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && postId.matches('lab15-sample-[1-8]')
+        && request.resource.data.keys().hasOnly(['title', 'content', 'authorEmail', 'category', 'likes', 'isPublished', 'createdAt'])
+        && request.resource.data.title is string && request.resource.data.content is string
+        && request.resource.data.authorEmail is string && request.resource.data.category is string
+        && request.resource.data.likes is int && request.resource.data.isPublished == true
+        && request.resource.data.createdAt is timestamp;
+      allow update: if request.auth != null && postId.matches('lab15-sample-[1-8]')
+        && request.resource.data == resource.data;
+    }
+
     match /messages/{messageId} {
       allow read: if request.auth != null;
       allow create: if request.auth != null
