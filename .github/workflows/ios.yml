@@ -65,6 +65,36 @@ jobs:
           xcrun simctl launch "$device" "$BUNDLE_ID" | tee evidence/launch.txt
           sleep 5
           xcrun simctl io "$device" screenshot evidence/pantalla-inicial-sin-configuracion.png
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+      - name: Capturar vistas SwiftUI aisladas en el simulador
+        run: |
+          set -euo pipefail
+          # Only the disposable checkout is changed. Archive the entry point used for review.
+          entry="${PROJECT%/*}/$SCHEME/${SCHEME}App.swift"
+          if [[ "$SCHEME" == DocenteHub ]]; then
+            original='GoogleAccessView()'
+            views=(ScheduleView)
+          else
+            original='ContentView()'
+            views=(NotificationView QueryTestView)
+          fi
+          cp "$entry" "$RUNNER_TEMP/entry.swift"
+          for view in "${views[@]}"; do
+            python3 - "$RUNNER_TEMP/entry.swift" "$entry" "$original" "$view" <<'PY'
+          import pathlib, sys
+          source, destination, original, view = sys.argv[1:]
+          code = pathlib.Path(source).read_text()
+          assert code.count(original) == 1
+          pathlib.Path(destination).write_text(code.replace(original, f"NavigationStack {{ {view}() }}"))
+          PY
+            xcodebuild -project "$PROJECT" -scheme "$SCHEME" \
+              -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > "evidence/build-$view.txt"
+            xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" || true
+            xcrun simctl install "$DEVICE" "build/Build/Products/Debug-iphonesimulator/$SCHEME.app"
+            xcrun simctl launch "$DEVICE" "$BUNDLE_ID" | tee "evidence/launch-$view.txt"
+            sleep 5
+            xcrun simctl io "$DEVICE" screenshot "evidence/$view.png"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
