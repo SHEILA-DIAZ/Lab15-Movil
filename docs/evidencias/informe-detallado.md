@@ -1,6 +1,6 @@
 # Evidencias por funcionalidad
 
-Las figuras corresponden a los arranques observados en iPhone 17 Pro. Las verificaciones con Firestore Emulator ejecutaron las reglas y las operaciones contra el servidor local con datos ficticios. Los estados de captura identifican los recorridos que requieren Firebase, una sesión autorizada o el servidor del docente.
+Cinco capturas muestran dos arranques y tres formularios en el simulador de iPhone 17 Pro en macOS. Las demás imágenes ilustran el código. Las verificaciones con Firestore Emulator ejecutaron las reglas y las operaciones contra el servidor local con datos ficticios. Los estados de captura identifican los recorridos que requieren Firebase, una sesión autorizada o el servidor del docente.
 
 ## 8.1. Aplicación Firebase Advanced
 
@@ -94,7 +94,7 @@ NotificationService solicita permiso para alertas, insignias y sonido mediante U
 
 NotificationView exige título, subtítulo y cuerpo. NotificationService asigna los tres valores a UNMutableNotificationContent, incluido content.subtitle. Falta capturar el formulario con los tres campos diligenciados.
 
-![Vista ilustrativa basada en el código](ilustraciones/figura-14.png)
+![Formulario vacío en el simulador](guia-laboratorio/NotificationView.png)
 
 #### 8.1.4.4. Notificación local recibida
 
@@ -106,9 +106,9 @@ El servicio programa una solicitud con un segundo de espera y AppDelegate permit
 
 #### 8.1.5.1. Pantalla principal de consultas
 
-QueryTestView permite seleccionar una operación, ejecutarla y comprobar su descripción y cantidad de resultados. PostRowView muestra categoría, autor, fecha y likes. Falta capturar la pantalla de operaciones.
+QueryTestView permite seleccionar una operación, ejecutarla y comprobar su descripción y cantidad de resultados. PostRowView muestra categoría, autor, fecha y likes. La captura muestra el selector antes de ejecutar la consulta.
 
-![Vista ilustrativa basada en el código](ilustraciones/figura-16.png)
+![Vista aislada en el simulador](guia-laboratorio/QueryTestView.png)
 
 #### 8.1.5.2. Carga de datos de prueba
 
@@ -260,9 +260,9 @@ El emulador devolvió cinco docentes en orden descendente por fecha. Falta captu
 
 #### 8.2.4.1. Interfaz de consulta de horarios
 
-ScheduleView contiene un campo multilineal, el botón de consulta y estados de carga, error y respuesta. La interfaz se abre desde el directorio autenticado. Falta capturar la pantalla en el simulador.
+ScheduleView contiene un campo multilineal, el botón de consulta y estados de carga, error y respuesta. La interfaz se abre desde el directorio autenticado. La captura muestra el formulario abierto de forma aislada en el simulador.
 
-![Vista ilustrativa basada en el código](ilustraciones/figura-40.png)
+![Vista aislada en el simulador](docentehub/ScheduleView.png)
 
 #### 8.2.4.2. Ingreso de una pregunta
 

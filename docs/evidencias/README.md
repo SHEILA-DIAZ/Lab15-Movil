@@ -28,4 +28,14 @@ Se ejercitaron las reglas y las operaciones contra el emulador usando el SDK de 
 
 Las capturas se tomaron al abrir las dos aplicaciones en un iPhone 17 Pro sin configuración de Firebase.
 
+### Formularios en el simulador
+
+En la [ejecución de macOS](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47453334933), el flujo compila una copia temporal de la aplicación con la vista seleccionada como pantalla inicial. Xcode usa el archivo SwiftUI original de cada formulario. El simulador abre la aplicación y guarda la imagen mediante `xcrun simctl io screenshot`.
+
+| Vista | Estado que documenta la captura |
+| --- | --- |
+| [Notificaciones](guia-laboratorio/NotificationView.png) | Solicitud de permiso disponible y formulario vacío con campos de título, subtítulo y cuerpo. |
+| [Consultas](guia-laboratorio/QueryTestView.png) | Selector de operación y acciones para consultar o cargar datos. |
+| [Horarios](docentehub/ScheduleView.png) | Campo de pregunta vacío antes de consultar a Gemma. |
+
 La repetición de las pruebas terminó con código 0. [Salida de Firestore Emulator](firestore-emulator-2026-12-04.txt) · [Matriz por funcionalidad](informe-detallado.md) · [Nueva ejecución de iOS](https://github.com/SHEILA-DIAZ/Lab15-Movil/actions/runs/47401344042).
